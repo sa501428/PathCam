@@ -1,0 +1,41 @@
+Create a simple camera app that should work on both mac and windows. Uses tech stack as below.
+It should allow capture from the webcam. Needs to be able to save pictures to local disk in a folder. 
+We also want to be able to run some algorithms on those images (future TBD)
+
+
+Python-based (fast to prototype)
+Language & Runtime
+– Python 3.8+ (widely supported on Windows)
+
+Camera I/O & Image Processing
+– opencv-python (cv2.VideoCapture to grab UVC frames, core image ops)
+– numpy / scikit-image for custom feature extraction
+
+Machine Learning / AI
+– torch or tensorflow for training & heavy models
+– onnxruntime for lightweight, cross-framework inference
+
+GUI Framework
+– PySide6 (Qt for Python) or PyQt5/6 for a native-looking desktop UI
+– Alternatively: Tkinter (built-in) or wxPython
+
+Packaging
+– PyInstaller or cx_Freeze to bundle into a single “.exe”
+
+Annotations
+User can draw boxes as an annotation layer
+Everything within the box can be sent to an algorithm for analysis (e.g. segmentation)
+
+
+For segmentation:
+Classical threshold + watershed
+Global or adaptive threshold (e.g. Otsu’s method or adaptive mean/Canny to binarize)
+Morphological opening (remove small specks) and closing (fill holes).
+Distance transform on the binary mask → peaks correspond to cell centers.
+Markers: find local maxima of the distance map (e.g. via peak-local-max).
+Watershed using those markers on the distance map, seeded into the inverted distance image, to split touching cells.
+Connected-component labeling on the watershed result → each label is one cell.
+
+
+For counting intense points (IHC):
+Similar to segmentation, but count those points that stain intensely brown.
